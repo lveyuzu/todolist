@@ -74,6 +74,18 @@ button {
   background: #fdecea;
 }
 
+.todo-text {
+  cursor: text;
+}
+
+.edit-input {
+  flex: 1;
+  padding: 4px 6px;
+  font-size: 16px;
+  border: 1px solid #4f6ef7;
+  border-radius: 4px;
+}
+
 .todo-item.done .todo-text {
   text-decoration: line-through;
   color: #999;
