@@ -47,6 +47,8 @@ function render() {
     const text = document.createElement('span');
     text.className = 'todo-text';
     text.textContent = todo.text;
+    text.title = 'Double-click to edit';
+    text.addEventListener('dblclick', () => startEdit(li, text, todo));
 
     const deleteBtn = document.createElement('button');
     deleteBtn.className = 'delete-btn';
@@ -72,6 +74,31 @@ function toggleTodo(id) {
   const todo = todos.find((t) => t.id === id);
   todo.done = !todo.done;
   render();
+}
+
+function startEdit(li, text, todo) {
+  const editInput = document.createElement('input');
+  editInput.type = 'text';
+  editInput.className = 'edit-input';
+  editInput.value = todo.text;
+  li.replaceChild(editInput, text);
+  editInput.focus();
+  editInput.select();
+
+  let finished = false;
+  const finish = (save) => {
+    if (finished) return;
+    finished = true;
+    const newText = editInput.value.trim();
+    if (save && newText !== '') todo.text = newText; // empty edit keeps the old text
+    render();
+  };
+
+  editInput.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') finish(true);
+    if (event.key === 'Escape') finish(false);
+  });
+  editInput.addEventListener('blur', () => finish(true));
 }
 
 function deleteTodo(id) {

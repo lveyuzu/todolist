@@ -11,6 +11,7 @@ Each feature was built on its own branch and merged into `main` with a pull requ
 - Tasks are saved in your browser (localStorage), so they survive a refresh
 - Filter by All / Active / Done
 - Clear all done tasks
+- Edit a task by double-clicking it (Enter saves, Esc cancels)
 
 ## How to run
 Open `index.html` in any browser. No install needed.
