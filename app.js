@@ -18,9 +18,21 @@ function render() {
     text.className = 'todo-text';
     text.textContent = todo.text;
 
+    const deleteBtn = document.createElement('button');
+    deleteBtn.className = 'delete-btn';
+    deleteBtn.textContent = '✕';
+    deleteBtn.title = 'Delete task';
+    deleteBtn.addEventListener('click', () => deleteTodo(todo.id));
+
     li.appendChild(text);
+    li.appendChild(deleteBtn);
     list.appendChild(li);
   });
+}
+
+function deleteTodo(id) {
+  todos = todos.filter((todo) => todo.id !== id);
+  render();
 }
 
 form.addEventListener('submit', (event) => {
