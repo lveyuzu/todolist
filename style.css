@@ -62,3 +62,14 @@ button {
 .todo-text {
   flex: 1;
 }
+
+.delete-btn {
+  padding: 4px 10px;
+  font-size: 14px;
+  background: transparent;
+  color: #c0392b;
+}
+
+.delete-btn:hover {
+  background: #fdecea;
+}
