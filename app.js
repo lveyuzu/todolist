@@ -25,6 +25,12 @@ function render() {
 
 form.addEventListener('submit', (event) => {
   event.preventDefault();
-  todos.push({ id: Date.now(), text: input.value, done: false });
+
+  const text = input.value.trim();
+  if (text === '') return; // ignore empty tasks
+
+  todos.push({ id: Date.now(), text, done: false });
+  input.value = '';
+  input.focus();
   render();
 });
