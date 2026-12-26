@@ -73,3 +73,17 @@ button {
 .delete-btn:hover {
   background: #fdecea;
 }
+
+.todo-item.done .todo-text {
+  text-decoration: line-through;
+  color: #999;
+}
+
+.todo-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  color: #666;
+  font-size: 14px;
+}

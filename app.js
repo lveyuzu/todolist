@@ -4,6 +4,7 @@
 const form = document.getElementById('todo-form');
 const input = document.getElementById('todo-input');
 const list = document.getElementById('todo-list');
+const countEl = document.getElementById('todo-count');
 
 let todos = [];
 
@@ -12,7 +13,12 @@ function render() {
 
   todos.forEach((todo) => {
     const li = document.createElement('li');
-    li.className = 'todo-item';
+    li.className = todo.done ? 'todo-item done' : 'todo-item';
+
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    checkbox.checked = todo.done;
+    checkbox.addEventListener('change', () => toggleTodo(todo.id));
 
     const text = document.createElement('span');
     text.className = 'todo-text';
@@ -24,10 +30,24 @@ function render() {
     deleteBtn.title = 'Delete task';
     deleteBtn.addEventListener('click', () => deleteTodo(todo.id));
 
+    li.appendChild(checkbox);
     li.appendChild(text);
     li.appendChild(deleteBtn);
     list.appendChild(li);
   });
+
+  updateCount();
+}
+
+function updateCount() {
+  const left = todos.filter((todo) => !todo.done).length;
+  countEl.textContent = `${left} ${left === 1 ? 'task' : 'tasks'} left`;
+}
+
+function toggleTodo(id) {
+  const todo = todos.find((t) => t.id === id);
+  todo.done = !todo.done;
+  render();
 }
 
 function deleteTodo(id) {
