@@ -73,3 +73,8 @@ button {
 .delete-btn:hover {
   background: #fdecea;
 }
+
+.todo-item.done .todo-text {
+  text-decoration: line-through;
+  color: #999;
+}
