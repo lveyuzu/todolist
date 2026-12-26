@@ -14,6 +14,11 @@ function render() {
     const li = document.createElement('li');
     li.className = 'todo-item';
 
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    checkbox.checked = todo.done;
+    checkbox.addEventListener('change', () => toggleTodo(todo.id));
+
     const text = document.createElement('span');
     text.className = 'todo-text';
     text.textContent = todo.text;
@@ -24,10 +29,17 @@ function render() {
     deleteBtn.title = 'Delete task';
     deleteBtn.addEventListener('click', () => deleteTodo(todo.id));
 
+    li.appendChild(checkbox);
     li.appendChild(text);
     li.appendChild(deleteBtn);
     list.appendChild(li);
   });
+}
+
+function toggleTodo(id) {
+  const todo = todos.find((t) => t.id === id);
+  todo.done = !todo.done;
+  render();
 }
 
 function deleteTodo(id) {
