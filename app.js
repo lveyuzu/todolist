@@ -12,7 +12,7 @@ function render() {
 
   todos.forEach((todo) => {
     const li = document.createElement('li');
-    li.className = 'todo-item';
+    li.className = todo.done ? 'todo-item done' : 'todo-item';
 
     const checkbox = document.createElement('input');
     checkbox.type = 'checkbox';
