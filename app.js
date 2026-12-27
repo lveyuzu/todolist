@@ -6,9 +6,24 @@ const input = document.getElementById('todo-input');
 const list = document.getElementById('todo-list');
 const countEl = document.getElementById('todo-count');
 
-let todos = [];
+const STORAGE_KEY = 'todos';
+
+let todos = loadTodos();
+
+function loadTodos() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+  } catch {
+    return [];
+  }
+}
+
+function saveTodos() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
+}
 
 function render() {
+  saveTodos();
   list.innerHTML = '';
 
   todos.forEach((todo) => {
@@ -66,3 +81,6 @@ form.addEventListener('submit', (event) => {
   input.focus();
   render();
 });
+
+// Show saved tasks when the page loads
+render();
