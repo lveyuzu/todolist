@@ -5,10 +5,12 @@ const form = document.getElementById('todo-form');
 const input = document.getElementById('todo-input');
 const list = document.getElementById('todo-list');
 const countEl = document.getElementById('todo-count');
+const filterButtons = document.querySelectorAll('.filter');
 
 const STORAGE_KEY = 'todos';
 
 let todos = loadTodos();
+let currentFilter = 'all';
 
 function loadTodos() {
   try {
@@ -26,7 +28,13 @@ function render() {
   saveTodos();
   list.innerHTML = '';
 
-  todos.forEach((todo) => {
+  const visible = todos.filter((todo) => {
+    if (currentFilter === 'active') return !todo.done;
+    if (currentFilter === 'done') return todo.done;
+    return true;
+  });
+
+  visible.forEach((todo) => {
     const li = document.createElement('li');
     li.className = todo.done ? 'todo-item done' : 'todo-item';
 
@@ -80,6 +88,14 @@ form.addEventListener('submit', (event) => {
   input.value = '';
   input.focus();
   render();
+});
+
+filterButtons.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    currentFilter = btn.dataset.filter;
+    filterButtons.forEach((b) => b.classList.toggle('active', b === btn));
+    render();
+  });
 });
 
 // Show saved tasks when the page loads

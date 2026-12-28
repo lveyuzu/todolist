@@ -87,3 +87,20 @@ button {
   color: #666;
   font-size: 14px;
 }
+
+.filters {
+  display: flex;
+  gap: 4px;
+}
+
+.filter {
+  padding: 4px 10px;
+  font-size: 14px;
+  background: transparent;
+  color: #666;
+}
+
+.filter.active {
+  background: #4f6ef7;
+  color: #fff;
+}
