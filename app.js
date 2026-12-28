@@ -6,6 +6,7 @@ const input = document.getElementById('todo-input');
 const list = document.getElementById('todo-list');
 const countEl = document.getElementById('todo-count');
 const filterButtons = document.querySelectorAll('.filter');
+const clearBtn = document.getElementById('clear-done');
 
 const STORAGE_KEY = 'todos';
 
@@ -96,6 +97,11 @@ filterButtons.forEach((btn) => {
     filterButtons.forEach((b) => b.classList.toggle('active', b === btn));
     render();
   });
+});
+
+clearBtn.addEventListener('click', () => {
+  todos = todos.filter((todo) => !todo.done);
+  render();
 });
 
 // Show saved tasks when the page loads

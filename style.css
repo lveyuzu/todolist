@@ -104,3 +104,27 @@ button {
   background: #4f6ef7;
   color: #fff;
 }
+
+.clear-btn {
+  padding: 4px 10px;
+  font-size: 14px;
+  background: transparent;
+  color: #c0392b;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+#todo-input:focus {
+  outline: 2px solid #4f6ef7;
+  border-color: transparent;
+}
+
+#todo-list:empty::before {
+  content: 'Nothing to do yet 🎉';
+  display: block;
+  padding: 20px;
+  text-align: center;
+  color: #aaa;
+}
